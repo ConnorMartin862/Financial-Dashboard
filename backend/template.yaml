@@ -114,6 +114,39 @@ Resources:
           Properties:
             Path: /summary
             Method: get
+  
+  InsightsLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: insights-cpp-layer
+      ContentUri: layers/insights/
+      CompatibleRuntimes:
+        - python3.14
+      RetentionPolicy: Delete
+  
+  InsightsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/insights/
+      Handler: app.lambda_handler
+      Runtime: python3.14
+      Architectures:
+        - x86_64
+      Layers:
+        - !Ref InsightsLayer
+      Environment:
+        Variables:
+          JWT_SECRET: !Ref JwtSecret
+          TRANSACTIONS_TABLE: !Ref TransactionsTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref TransactionsTable
+      Events:
+        Insights:
+          Type: Api
+          Properties:
+            Path: /insights
+            Method: get
 
   RawDataBucket:
     Type: AWS::S3::Bucket
