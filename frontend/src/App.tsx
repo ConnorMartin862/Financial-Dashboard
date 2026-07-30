@@ -1,5 +1,6 @@
 import { useState } from "react";
 import LoginScreen from "./screens/loginScreen";
+import OverviewScreen from "./screens/OverviewScreen";
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -8,7 +9,7 @@ function App() {
     return <LoginScreen onSuccess={() => setLoggedIn(true)} />;
   }
 
-  return <div>Logged in! (Overview screen comes in Task 4)</div>;
+  return <OverviewScreen />;
 }
 
 export default App;
