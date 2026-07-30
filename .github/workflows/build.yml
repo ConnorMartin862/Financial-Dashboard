@@ -22,5 +22,5 @@ jobs:
 
       - name: SAM build
         run: |
-          cd finance-dashboard-backend
+          cd backend
           sam build
