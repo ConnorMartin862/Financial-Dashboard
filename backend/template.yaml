@@ -21,6 +21,12 @@ Globals:
     MemorySize: 256
     LoggingConfig:
       LogFormat: JSON
+      
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,OPTIONS'"
+      AllowHeaders: "'Content-Type,Authorization'"
+      AllowOrigin: "'*'"
 
 Resources:
   TransactionsTable:
