@@ -237,6 +237,10 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+# C extensions
+*.so
+!layers/insights/python/*.so
+
 # Build folder
 
 */build/*
