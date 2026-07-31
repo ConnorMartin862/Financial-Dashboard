@@ -5,10 +5,12 @@ import { colorForIndex } from "../utils/colors";
 
 interface CategoryBreakdownChartProps {
   categoryBreakdown: CategoryTotal[];
+  onSliceClick?: (category: string) => void;
 }
 
 export default function CategoryBreakdownChart({
   categoryBreakdown,
+  onSliceClick,
 }: CategoryBreakdownChartProps) {
   return (
     <ResponsiveContainer width="100%" height={260}>
@@ -20,6 +22,12 @@ export default function CategoryBreakdownChart({
           innerRadius={55}
           outerRadius={90}
           paddingAngle={2}
+          onClick={
+            onSliceClick
+              ? (entry) => onSliceClick((entry as unknown as CategoryTotal).category)
+              : undefined
+          }
+          style={onSliceClick ? { cursor: "pointer" } : undefined}
         >
           {categoryBreakdown.map((entry, index) => (
             <Cell key={entry.category} fill={colorForIndex(index)} />

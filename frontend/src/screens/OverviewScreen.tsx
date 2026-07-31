@@ -4,6 +4,7 @@ import type { SummaryResponse, InsightsResponse } from "../api/types";
 import { formatCurrency, formatPercent } from "../utils/format";
 import MonthlyTrendChart from "./MonthlyTrendChart";
 import CategoryBreakdownChart from "./CategoryBreakdownChart";
+import DrillDownModal from "./DrillDownModal";
 import "./OverviewScreen.css";
 
 export default function OverviewScreen() {
@@ -11,6 +12,7 @@ export default function OverviewScreen() {
   const [insights, setInsights] = useState<InsightsResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -140,9 +142,20 @@ export default function OverviewScreen() {
 
         <div className="chart-section">
           <h2 className="chart-section-title">By category</h2>
-          <CategoryBreakdownChart categoryBreakdown={summary.categoryBreakdown} />
+          <CategoryBreakdownChart
+            categoryBreakdown={summary.categoryBreakdown}
+            onSliceClick={setSelectedCategory}
+          />
         </div>
       </div>
+
+      {selectedCategory && (
+        <DrillDownModal
+          filterType="category"
+          filterValue={selectedCategory}
+          onClose={() => setSelectedCategory(null)}
+        />
+      )}
     </div>
   );
 }

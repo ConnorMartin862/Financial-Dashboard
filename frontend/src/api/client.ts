@@ -6,6 +6,7 @@ import type {
   LoginResponse,
   SummaryResponse,
   InsightsResponse,
+  TransactionsResponse,
   ApiErrorBody,
 } from "./types";
 import { getToken } from "./tokenstore";
@@ -91,4 +92,20 @@ export function getSummary(): Promise<SummaryResponse> {
 
 export function getInsights(): Promise<InsightsResponse> {
   return request<InsightsResponse>("/insights");
+}
+
+export function getTransactionsByCategory(
+  category: string
+): Promise<TransactionsResponse> {
+  return request<TransactionsResponse>(
+    `/transactions?category=${encodeURIComponent(category)}`
+  );
+}
+
+export function getTransactionsByMerchant(
+  merchant: string
+): Promise<TransactionsResponse> {
+  return request<TransactionsResponse>(
+    `/transactions?merchant=${encodeURIComponent(merchant)}`
+  );
 }

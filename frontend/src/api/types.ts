@@ -77,6 +77,26 @@ export interface InsightsResponse {
   trendCount: number;
 }
 
+// --- /transactions ---
+
+export interface Transaction {
+  id: number;
+  title: string;
+  amount: number;
+  date: string;
+  merchant: string;
+  category: string;
+  elasticity: "elastic" | "inelastic";
+  isAnomaly: boolean;
+  isRecurring: boolean;
+  rawBatchS3Key: string;
+}
+
+export interface TransactionsResponse {
+  transactions: Transaction[];
+  count: number;
+}
+
 // --- shared error shape ---
 // The backend's _response() helper always returns { "error": "..." } on
 // non-2xx responses (see login/ingest/summary/insights app.py files).
