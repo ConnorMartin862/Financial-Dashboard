@@ -1,0 +1,105 @@
+.drilldown-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 30, 28, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 100;
+}
+
+.drilldown-modal {
+  background: var(--color-card);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.drilldown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.drilldown-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.drilldown-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.drilldown-close:hover {
+  color: var(--color-text);
+}
+
+.drilldown-status {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.drilldown-error {
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
+.drilldown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.drilldown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+}
+
+.drilldown-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.drilldown-item-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: 0.1rem 0 0;
+}
+
+.drilldown-flag {
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.drilldown-item-amount {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  white-space: nowrap;
+}

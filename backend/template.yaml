@@ -21,6 +21,12 @@ Globals:
     MemorySize: 256
     LoggingConfig:
       LogFormat: JSON
+      
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,OPTIONS'"
+      AllowHeaders: "'Content-Type,Authorization'"
+      AllowOrigin: "'*'"
 
 Resources:
   TransactionsTable:
@@ -146,6 +152,28 @@ Resources:
           Type: Api
           Properties:
             Path: /insights
+            Method: get
+    
+  TransactionsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/transactions/
+      Handler: app.lambda_handler
+      Runtime: python3.14
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          JWT_SECRET: !Ref JwtSecret
+          TRANSACTIONS_TABLE: !Ref TransactionsTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref TransactionsTable
+      Events:
+        Transactions:
+          Type: Api
+          Properties:
+            Path: /transactions
             Method: get
 
   RawDataBucket:
