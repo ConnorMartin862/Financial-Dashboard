@@ -50,4 +50,14 @@ manifest_hash = ""
 packagetype = "Zip"
 functions = ["InsightsFunction"]
 
+[function_build_definitions.3fd2dc0f-b6b3-47a8-9ddc-27e6ef062fb2]
+codeuri = "/home/connormm/other/Financial-Dashboard/backend/lambdas/transactions"
+runtime = "python3.14"
+architecture = "x86_64"
+handler = "app.lambda_handler"
+source_hash = "f02541c69e6cf85612695afc0bf313fcacd146ca7b12b0a36d35aa8d8c6cdb7b"
+manifest_hash = ""
+packagetype = "Zip"
+functions = ["TransactionsFunction"]
+
 [layer_build_definitions]
