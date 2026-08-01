@@ -1,1 +1,3 @@
 PyJWT
+numpy
+bcrypt

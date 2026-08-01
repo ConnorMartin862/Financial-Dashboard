@@ -249,3 +249,6 @@ $RECYCLE.BIN/
 
 deploy-secrets.sh
 env.json
+
+# SAM build artifacts — never commit these
+.aws-sam/
